@@ -21,8 +21,8 @@ i{
 }
 
 .btn{
-    border-radius: 0 !important;
-    padding: 0.8em 0.8em !important;
+    border-radius: 0.2em !important;
+    padding: 0.8em 0.8em ;
 }
 
 @keyframes fadeIn {
@@ -117,12 +117,11 @@ dialog[open] {
     color: #393939;
     box-shadow: 3px 3px 10px #1b1b1b11;
     caret-color: #393939;
-    border-radius: 0 !important;
+    border-radius: 0.2em !important;
     &::placeholder{
         font-size: 1em;
         color: rgb(170, 170, 170);
-    }
-    
+    } 
 }
 
 #clearInput {
@@ -186,6 +185,10 @@ dialog[open] {
 #linkLogsDisplay{
     border: 1px solid grey;
     padding: 0.5em;
+    width: 85vw;
+    overflow-y: scroll; 
+    border-radius:0.2em;
+    height: 22em;
     & {
         overflow-y: auto;
     }
@@ -249,6 +252,64 @@ dialog[open] {
     font-size: 0.680em;
 }
 
+.dialog{
+    animation: growUp 1s linear 1;
+    width:80vw;
+    border-radius: 0.2em !important;
+    &:focus{
+        outline:3px solid transparent;
+    }
+}
+
+.close__btn{
+    transition: all 0.1s ease-in;
+    padding: 0.5em !important;
+    font-size: 1.2em;
+    background-color: rgba(171, 171, 171, 0.227);
+    border: none !important;
+    border-radius: 0.2em;
+    color: red;
+    &:hover{
+        transform: translateY(2px) scale(1.1, 1.1);
+
+    }
+}
+
+.active__state{
+    background-color: #ffc10741;
+    border:none !important;
+    outline:none;
+}
+
+.active__state__color{
+    transform: scale(1.2, 1.2);
+}
+
+#themes {
+    display: inline-flex;
+    width: fit-content;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.selectable {
+    display: block;
+    flex: 0 0 auto;
+    width: auto;
+    cursor: pointer;
+    border: none;
+    padding: 0.8em;
+    border-radius: 0.2em !important;
+    transition: all 0.1s linear;
+    &:focus{
+        outline:2px solid #ffc107;
+    }
+    &:active{
+        transform: translateY(2px) scale(1.1, 1.1);
+    }
+}
+
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -281,5 +342,20 @@ dialog[open] {
     }
     .alert{
         font-size: 0.7em !important;
+    }
+    .dialog{
+        .close__btn{
+            padding: 0.2em;
+            font-size: 0.9em;
+        }
+        h5{
+            font-size: 1em;
+        }
+        h6{
+            font-size: 0.8em;
+        }
+        .selectable{
+            font-size: 0.7em;
+        }
     }
 }
