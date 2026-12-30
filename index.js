@@ -176,6 +176,9 @@ function loadVideoMovie() {
 };
 
 
+function copyLink(link){
+    navigator.clipboard.writeText(link);
+};
 // Show Link Logs Button
 showLogsBtn.addEventListener("click", () => {
     showLogsBtn.disabled = true;
@@ -204,7 +207,7 @@ showLogsBtn.addEventListener("click", () => {
             date.textContent = link.creationDate;
 
             copyBtn.addEventListener("click", () => {
-                copyLink(link);
+                copyLink(link.value);
                 copyBtn.innerHTML = '<i class="bi bi-clipboard-check"></i>';
                 copyBtn.classList.add("grow-up-anim");
                 setTimeout(() => {
@@ -219,6 +222,7 @@ showLogsBtn.addEventListener("click", () => {
         });
     };
 });
+
 function clearLogs(){
     linkLogsDisplay.replaceChildren();
     linkLogsDisplay.innerHTML = "";
