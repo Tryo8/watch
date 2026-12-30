@@ -14,6 +14,12 @@ const episodeInput = document.getElementById("episodeInput");
 const messageTv = document.getElementById("messageTv");
 const messageMovie = document.getElementById("messageMovie");
 const linkLogs = JSON.parse(localStorage.getItem("linkLogs")) || [];
+const themes = document.getElementById("themes");
+const themeColors = document.getElementById("themeColors");
+const skins = [ "cinematic", "disney", "netflix", "prime", "vidzilla"];
+const colors = ["ff0000", "ffc107", "2eff1b", "be1bff", "ff1b5f", "1b72ff", "ab4614"];
+localStorage.setItem("colors", JSON.stringify(colors));
+localStorage.setItem("skins", JSON.stringify(skins));
 
 linkInput.value = localStorage.getItem("tvLink");
 linkInput2.value = localStorage.getItem("movieLink");
@@ -31,6 +37,57 @@ if(!linkInput2.value){
 };
 showGuideBtn.style.display = "none";
 showLogsBtn.textContent = "Show Logs";
+
+skins.forEach((elemet, index) => {
+    const skin = document.createElement("button");
+    skin.className = "selectable";
+    skin.textContent = elemet;
+    skin.type = "button";
+    if(index === 0) { 
+        skin.innerHTML =`${elemet} <span class="text-warning">★</span>`;
+    }
+    if(localStorage.getItem("skin") === elemet){
+        skin.classList.add("active__state");
+    }
+    skin.addEventListener("click", () => {
+        localStorage.setItem("skin", elemet );
+        themes.querySelectorAll(".selectable").forEach(btn => {
+            btn.classList.remove("active__state");
+        });
+        skin.classList.add("active__state");
+    });
+    themes.appendChild(skin);
+});
+colors.forEach((elemet, index) => {
+    const color = document.createElement("button");
+    color.className = "selectable p-3";
+    color.type = "button";
+    color.style.backgroundColor = "#" + elemet;
+    if(localStorage.getItem("color") === elemet){
+        color.classList.add("active__state__color");
+    }
+    color.addEventListener("click", () => {
+        localStorage.setItem("color", elemet );
+        themeColors.querySelectorAll(".selectable").forEach(btn => {
+            btn.classList.remove("active__state__color");
+        });
+        color.classList.add("active__state__color");
+    });
+    themeColors.appendChild(color);
+});
+
+function resetTheme(){
+    localStorage.setItem("skin", "cinematic");
+    localStorage.setItem("color", "ff0000");
+    themes.querySelectorAll(".selectable").forEach(btn => {
+        btn.classList.remove("active__state");
+    });
+    themeColors.querySelectorAll(".selectable").forEach(btn => {
+        btn.classList.remove("active__state__color");
+    });
+    themes.querySelectorAll(".selectable")[0].classList.add("active__state");
+    themeColors.querySelectorAll(".selectable")[0].classList.add("active__state__color");
+};
 
 
 function closeCard(){
@@ -168,13 +225,16 @@ function loadVideo() {
     const ID = getIdFromTvShow().id;
     const season = getIdFromTvShow().season;
     const episode = getIdFromTvShow().episode; 
-    iframe.src = ` https://vaplayer.ru/embed/tv/${ID}/S${season}E${episode}`;
+    const skin = localStorage.getItem("skin");
+    const color = localStorage.getItem("color");
+    iframe.src = ` https://vaplayer.ru/embed/tv/${ID}/S${season}E${episode}?${skin ?? "cinematic"}&color=${color ?? "ff0000"}&autoplay=0`;
 };
 function loadVideoMovie() {
     const ID = getIdFromLinkMovie();
-    iframe.src = ` https://vaplayer.ru/embed/movie/${ID}?skin=cinematic&color=ff0000`;
+    const skin = localStorage.getItem("skin");
+    const color = localStorage.getItem("color");
+    iframe.src = ` https://vaplayer.ru/embed/movie/${ID}?skin=${skin ?? "cinematic"}&color=${color ?? "ff0000"}&autoplay=0`;
 };
-
 
 function copyLink(link){
     navigator.clipboard.writeText(link);
@@ -222,7 +282,6 @@ showLogsBtn.addEventListener("click", () => {
         });
     };
 });
-
 function clearLogs(){
     linkLogsDisplay.replaceChildren();
     linkLogsDisplay.innerHTML = "";
